@@ -21,3 +21,4 @@ C:\NexusDock\obj\Release\net8.0-windows\refint\NexusDock.dll
 C:\NexusDock\obj\Release\net8.0-windows\NexusDock.pdb
 C:\NexusDock\obj\Release\net8.0-windows\NexusDock.genruntimeconfig.cache
 C:\NexusDock\obj\Release\net8.0-windows\ref\NexusDock.dll
+C:\NexusDock\obj\Release\net8.0-windows\NexusDock.sourcelink.json

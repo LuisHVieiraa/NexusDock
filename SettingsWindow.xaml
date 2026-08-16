@@ -170,7 +170,7 @@
 <Grid Margin="22"><Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition Height="*"/></Grid.RowDefinitions>
 <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
 <StackPanel Orientation="Horizontal"><Image Source="/NexusDock;component/Assets/nexus-logo.png" Width="48" Height="48" Stretch="Uniform"/><StackPanel Margin="12,5,0,0"><TextBlock Text="NexusDock" FontSize="22" FontWeight="Bold"/><TextBlock Text="Seu espaço. Seus apps. Seu fluxo." Foreground="#7F8C98" FontSize="12"/></StackPanel></StackPanel>
-<TextBlock Grid.Column="1" Text="v1.1.2" Foreground="#6F7B86" VerticalAlignment="Center"/>
+<TextBlock Grid.Column="1" Text="v1.1.3" Foreground="#6F7B86" VerticalAlignment="Center"/>
 </Grid>
 <TabControl Grid.Row="1" Background="Transparent" BorderThickness="0" Foreground="#F2F6F9">
 <TabItem Header="Geral"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="18"><TextBlock Text="Geral" Foreground="#F4F7FA" FontSize="24" FontWeight="SemiBold"/><TextBlock Text="Comportamento do NEXUS no Windows" Foreground="#84919D" Margin="0,4,0,18"/><Border Background="#181E25" BorderBrush="#2C3540" BorderThickness="1" CornerRadius="12" Padding="16"><StackPanel><CheckBox x:Name="StartWindowsCheck" Content="Iniciar NEXUS com o Windows" Click="StartWindows_Click"/><TextBlock Text="Abre automaticamente após entrar na sua conta do Windows." Foreground="#75828D" Margin="22,-2,0,10"/><CheckBox x:Name="AnimationsCheck" Content="Ativar animações da interface" Click="Animations_Click"/><CheckBox x:Name="AcrylicCheck" Content="Usar transparência / acrylic na dock" Click="Acrylic_Click"/></StackPanel></Border>
@@ -221,7 +221,7 @@
 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
 <StackPanel>
 <TextBlock Text="Versão instalada" Foreground="#83909B" FontSize="12"/>
-<TextBlock x:Name="CurrentVersionText" Text="1.1.2" FontSize="20" FontWeight="SemiBold" Margin="0,3,0,0"/>
+<TextBlock x:Name="CurrentVersionText" Text="1.1.3" FontSize="20" FontWeight="SemiBold" Margin="0,3,0,0"/>
 </StackPanel>
 <Button x:Name="CheckUpdatesButton" Grid.Column="1" Content="Verificar agora" VerticalAlignment="Center" Click="CheckUpdates_Click"/>
 </Grid>
@@ -254,5 +254,10 @@
 </TabItem><TabItem Header="Sobre"><StackPanel Margin="18" HorizontalAlignment="Center" Width="430"><Image Source="/NexusDock;component/Assets/nexus-logo.png" Width="150" Height="150" Stretch="Uniform"/><TextBlock Text="NexusDock" FontSize="30" FontWeight="Bold" HorizontalAlignment="Center"/><TextBlock Text="Versão 1.1.0" Foreground="#84919D" HorizontalAlignment="Center" Margin="0,4,0,18"/><TextBlock Text="Uma dock modular para organizar seus aplicativos em espaços independentes." TextAlignment="Center" TextWrapping="Wrap" Foreground="#A6B1BA"/><TextBlock Text="Criado por Luis Vieira" HorizontalAlignment="Center" Foreground="#66C8FF" FontWeight="SemiBold" Margin="0,14,0,0"/>
 <Border Background="#152B37" BorderBrush="#28546A" BorderThickness="1" CornerRadius="8" Padding="10,5" HorizontalAlignment="Left" Margin="0,10,0,0">
     <TextBlock Text="Canal Stable" Foreground="#66C8FF" FontSize="12" FontWeight="SemiBold"/>
+</Border>
+<Border Background="#18231D" BorderBrush="#31563E" BorderThickness="1"
+        CornerRadius="8" Padding="10,5" HorizontalAlignment="Left" Margin="0,8,0,0">
+    <TextBlock Text="Release automatizada" Foreground="#75D89C"
+               FontSize="12" FontWeight="SemiBold"/>
 </Border><Button Content="Abrir pasta de dados" HorizontalAlignment="Center" Margin="0,22,0,0" Click="OpenDataFolder_Click"/></StackPanel></TabItem>
 </TabControl></Grid></Window>

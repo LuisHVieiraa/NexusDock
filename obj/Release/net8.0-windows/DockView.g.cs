@@ -124,7 +124,7 @@ namespace NexusDock {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/NexusDock;V1.1.2.0;component/dockview.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/NexusDock;V1.1.3.0;component/dockview.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\DockView.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

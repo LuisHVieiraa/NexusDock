@@ -118,3 +118,19 @@ Esta versão existe para validar o ciclo completo de atualização:
 7. preservação das docks/configurações em `%APPDATA%\NexusDock`.
 
 Não instale o Setup da 1.1.2 manualmente na máquina usada para o teste.
+
+
+## V1.1.3 — GitHub Actions release test
+
+Esta versão é o primeiro teste de publicação 100% automatizada pelo GitHub Actions.
+
+Validação esperada:
+1. commit/push da 1.1.3;
+2. execução de `Release NexusDock` no GitHub Actions;
+3. build Release win-x64 no runner do GitHub;
+4. download da release anterior 1.1.2;
+5. geração de pacote/delta/Setup via Velopack;
+6. publicação automática da tag/release `v1.1.3`;
+7. NexusDock 1.1.2 detecta e atualiza para 1.1.3.
+
+A tela Sobre inclui o marcador visual `Release automatizada`.
