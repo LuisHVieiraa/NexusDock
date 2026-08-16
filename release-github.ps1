@@ -2,7 +2,7 @@ param(
     [Parameter(Mandatory=$true)]
     [string]$RepoUrl,
 
-    [string]$Version = "1.1.0",
+    [string]$Version = "1.1.2",
 
     [string]$ReleaseName = ""
 )
@@ -27,6 +27,9 @@ if (Test-Path $PublishDir) {
     Remove-Item $PublishDir -Recurse -Force
 }
 
+New-Item -ItemType Directory -Force -Path $PublishDir | Out-Null
+New-Item -ItemType Directory -Force -Path $ReleasesDir | Out-Null
+
 dotnet restore .\NexusDock.csproj
 
 dotnet publish .\NexusDock.csproj `
@@ -37,6 +40,10 @@ dotnet publish .\NexusDock.csproj `
     -p:DebugType=None `
     -p:DebugSymbols=false `
     -o $PublishDir
+
+if ($LASTEXITCODE -ne 0) {
+    throw "dotnet publish falhou. A release não será empacotada."
+}
 
 # This file is shipped inside the package. The app uses it to discover
 # the public GitHub repository that hosts Velopack releases.

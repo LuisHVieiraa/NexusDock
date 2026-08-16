@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "FvFB5y0ZGqo=",
+  "success": true,
+  "projectFilePath": "C:\\NexusDock\\NexusDock.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Luis\\.nuget\\packages\\velopack\\1.2.0\\velopack.1.2.0.nupkg.sha512"
+  ],
+  "logs": []
+}

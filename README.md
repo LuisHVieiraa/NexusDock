@@ -94,3 +94,27 @@ aplicativo ainda não é uma instalação gerenciada pelo Velopack. Isso é espe
 **NexusDock 1.1.0**
 
 Criado por **Luis Vieira**.
+
+
+## V1.1.1 — Installer build fix
+
+Correções:
+- adicionado `CheckForUpdatesOnStartupAsync()` que era chamado no `Shown` mas não estava presente;
+- scripts de build agora criam explicitamente `publish\velopack` e `Releases`;
+- se `dotnet publish` falhar, o script para imediatamente em vez de tentar gravar
+  `update-source.txt` em uma pasta que não existe.
+
+
+## V1.1.2 — teste real do Auto Update
+
+Esta versão existe para validar o ciclo completo de atualização:
+
+1. NexusDock 1.1.1 instalado via Velopack;
+2. publicação da 1.1.2 no GitHub Releases;
+3. detecção pela aba Atualizações;
+4. download dentro do NexusDock;
+5. Atualizar e reiniciar;
+6. confirmação visual da versão 1.1.2 e Canal Stable;
+7. preservação das docks/configurações em `%APPDATA%\NexusDock`.
+
+Não instale o Setup da 1.1.2 manualmente na máquina usada para o teste.

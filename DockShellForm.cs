@@ -185,6 +185,24 @@ public sealed class DockShellForm : System.Windows.Forms.Form
         catch { }
     }
 
+    private async System.Threading.Tasks.Task CheckForUpdatesOnStartupAsync()
+    {
+        try
+        {
+            var result = await _updateService.CheckAsync();
+
+            if (result.State != NexusUpdateState.Available)
+                return;
+
+            _trayService?.ShowUpdateAvailable(
+                result.AvailableVersion ?? "nova versão");
+        }
+        catch
+        {
+            // Update check must never prevent NexusDock from opening.
+        }
+    }
+
     public void ShowDockFromTray()
     {
         if (!Visible)

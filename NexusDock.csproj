@@ -11,9 +11,9 @@
     <ApplicationIcon>Assets\nexus.ico</ApplicationIcon>
     <AssemblyName>NexusDock</AssemblyName>
     <RootNamespace>NexusDock</RootNamespace>
-    <Version>1.1.0</Version>
-    <AssemblyVersion>1.1.0.0</AssemblyVersion>
-    <FileVersion>1.1.0.0</FileVersion>
+    <Version>1.1.2</Version>
+    <AssemblyVersion>1.1.2.0</AssemblyVersion>
+    <FileVersion>1.1.2.0</FileVersion>
     <Product>NexusDock</Product>
     <Title>NexusDock</Title>
     <Authors>Luis Vieira</Authors>

@@ -1,6 +1,6 @@
 param(
     [string]$RepoUrl = "https://github.com/SEU_USUARIO/NexusDock",
-    [string]$Version = "1.1.0"
+    [string]$Version = "1.1.2"
 )
 
 $ErrorActionPreference = "Stop"
@@ -14,6 +14,9 @@ if (Test-Path $PublishDir) {
     Remove-Item $PublishDir -Recurse -Force
 }
 
+New-Item -ItemType Directory -Force -Path $PublishDir | Out-Null
+New-Item -ItemType Directory -Force -Path $ReleasesDir | Out-Null
+
 dotnet publish .\NexusDock.csproj `
     -c Release `
     -r win-x64 `
@@ -22,6 +25,10 @@ dotnet publish .\NexusDock.csproj `
     -p:DebugType=None `
     -p:DebugSymbols=false `
     -o $PublishDir
+
+if ($LASTEXITCODE -ne 0) {
+    throw "dotnet publish falhou. O instalador não será gerado."
+}
 
 Set-Content `
     -Path (Join-Path $PublishDir "update-source.txt") `
