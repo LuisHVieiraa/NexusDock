@@ -1,0 +1,91 @@
+name: Release NexusDock
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (ex: 1.2.0)"
+        required: true
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Resolve version
+        id: version
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $v = "${{ inputs.version }}"
+          } else {
+            $v = "${{ github.ref_name }}".TrimStart("v")
+          }
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Restore and publish
+        shell: pwsh
+        run: |
+          dotnet restore .\NexusDock.csproj
+          dotnet publish .\NexusDock.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:Version=${{ steps.version.outputs.version }} `
+            -p:PublishSingleFile=false `
+            -p:DebugType=None `
+            -p:DebugSymbols=false `
+            -o .\publish\velopack
+
+          Set-Content `
+            -Path .\publish\velopack\update-source.txt `
+            -Value "https://github.com/${{ github.repository }}" `
+            -Encoding UTF8
+
+      - name: Install Velopack CLI
+        shell: pwsh
+        run: dotnet tool install -g vpk --version 1.2.0
+
+      - name: Download previous release
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          vpk download github `
+            --repoUrl "https://github.com/${{ github.repository }}" `
+            --token "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: Pack
+        shell: pwsh
+        run: |
+          vpk pack `
+            --packId "LuisVieira.NexusDock" `
+            --packVersion "${{ steps.version.outputs.version }}" `
+            --packDir .\publish\velopack `
+            --mainExe "NexusDock.exe" `
+            --packTitle "NexusDock" `
+            --packAuthors "Luis Vieira" `
+            --icon .\Assets\nexus.ico `
+            --channel win
+
+      - name: Upload GitHub Release
+        shell: pwsh
+        run: |
+          vpk upload github `
+            --repoUrl "https://github.com/${{ github.repository }}" `
+            --token "${{ secrets.GITHUB_TOKEN }}" `
+            --publish `
+            --releaseName "NexusDock ${{ steps.version.outputs.version }}" `
+            --tag "v${{ steps.version.outputs.version }}"

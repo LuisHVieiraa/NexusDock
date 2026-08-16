@@ -1,0 +1,96 @@
+# NexusDock 1.1.0 — Velopack Installer + Auto Update
+
+NexusDock agora está preparado para ser distribuído com **Velopack 1.2.0**.
+
+## O que esta versão adiciona
+
+- instalador `Setup.exe` gerado pelo Velopack;
+- atualização automática via GitHub Releases;
+- verificação silenciosa ao iniciar;
+- aviso no System Tray quando existe versão nova;
+- nova aba **Atualizações** nas Configurações;
+- botão **Verificar agora**;
+- download com progresso;
+- **Atualizar e reiniciar**;
+- canal inicial: `Stable`;
+- GitHub Actions opcional para publicar releases automaticamente.
+
+## Importante: primeira instalação
+
+A versão 1.0.1 anterior era um executável publicado manualmente, sem gerenciamento do
+Velopack. Portanto, **1.1.0 será a primeira instalação gerenciada pelo Velopack**.
+
+Execute o Setup da 1.1.0 uma vez. A partir daí, 1.1.1, 1.2.0, 2.0.0 etc. podem atualizar
+automaticamente.
+
+As docks/configurações continuam em `%APPDATA%\NexusDock`, fora da pasta do programa.
+
+## Criar apenas o instalador local
+
+```powershell
+cd C:\NexusDock
+.\build-installer-local.ps1 -RepoUrl "https://github.com/SEU_USUARIO/NexusDock" -Version "1.1.0"
+```
+
+O Velopack criará os artefatos em:
+
+```text
+C:\NexusDock\Releases
+```
+
+## Criar release para GitHub
+
+```powershell
+.\release-github.ps1 `
+  -RepoUrl "https://github.com/SEU_USUARIO/NexusDock" `
+  -Version "1.1.0"
+```
+
+O script mostra no final o comando de `vpk upload github`.
+
+### Repositório público recomendado
+
+Para um aplicativo distribuído publicamente, o caminho mais simples é um repositório
+GitHub público para os Releases. O NexusDock não inclui tokens de GitHub no executável.
+
+## Publicação automática com GitHub Actions
+
+O projeto inclui:
+
+```text
+.github\workflows\release.yml
+```
+
+Quando estiver no GitHub, você pode:
+
+- criar uma tag `v1.2.0`; ou
+- executar o workflow manualmente informando `1.2.0`.
+
+O workflow publica o programa, gera o Setup/pacotes Velopack e cria a GitHub Release.
+
+## Como o aplicativo encontra o GitHub
+
+Durante o build do instalador, o script cria:
+
+```text
+update-source.txt
+```
+
+dentro do pacote. Esse arquivo contém somente a URL pública do repositório, por exemplo:
+
+```text
+https://github.com/SEU_USUARIO/NexusDock
+```
+
+Assim não precisamos hardcodar seu usuário do GitHub no código-fonte.
+
+## Desenvolvimento
+
+`dotnet run` continua funcionando. Nesse modo, a aba Atualizações informará que o
+aplicativo ainda não é uma instalação gerenciada pelo Velopack. Isso é esperado.
+
+## Versão
+
+**NexusDock 1.1.0**
+
+Criado por **Luis Vieira**.
